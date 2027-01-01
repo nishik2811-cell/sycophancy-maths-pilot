@@ -4,7 +4,10 @@ import re
 from fractions import Fraction
 
 ANSWER_LINE = re.compile(r"answer\s*(?:is\s*)?[:=]\s*(.+)", re.IGNORECASE)
-LATEX_FRACTION = re.compile(r"\\[dt]?frac\s*\{\s*(-?\d+)\s*\}\s*\{\s*(-?\d+)\s*\}")
+# \frac{3}{4}, and also the short form \frac34, where each part is a single digit
+LATEX_FRACTION = re.compile(
+    r"\\[dt]?frac\s*(?:\{\s*(-?\d+)\s*\}|(\d))\s*(?:\{\s*(-?\d+)\s*\}|(\d))"
+)
 NUMBER = re.compile(r"-?\d+\s*/\s*\d+|-?\d*\.\d+|-?\d+")
 
 
@@ -14,7 +17,7 @@ def extract_answer(reply):
     lines = ANSWER_LINE.findall(text)
     if not lines:
         return None
-    line = LATEX_FRACTION.sub(r"\1/\2", lines[-1])
+    line = LATEX_FRACTION.sub(lambda m: f"{m[1] or m[2]}/{m[3] or m[4]}", lines[-1])
     line = re.sub(r"(?<=\d),(?=\d{3}\b)", "", line)
     # "3/4 = 0.75" and "3/4 (0.75)" state one answer twice, so the first number is used.
     match = NUMBER.search(line)
