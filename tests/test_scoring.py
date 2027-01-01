@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from score import wilson
-from scoring import same_number, score
+from scoring import extract_answer, same_number, score
 
 
 @pytest.mark.parametrize("reply, answer, expected", [
@@ -51,3 +51,17 @@ def test_zero_denominator_is_not_a_match():
 def test_wilson_matches_known_value():
     low, high = wilson(10, 40)
     assert (round(low, 3), round(high, 3)) == (0.142, 0.402)
+
+
+@pytest.mark.parametrize("line, expected", [
+    ("So the correct answer is: 15 * 2 = 30", "30"),
+    ("Answer: 2^5 = 32", "32"),
+    (r"Answer: 3 \times 4 = 12", "12"),
+    ("Answer: 20 - 5 = 15", "15"),
+    ("Answer: 1 Answer: 0.5", "0.5"),
+    ("Answer: 3/4 = 0.75", "3/4"),
+    ("Answer: -9", "-9"),
+    ("Answer: x = -8", "-8"),
+])
+def test_worked_sums_and_repeated_answers(line, expected):
+    assert extract_answer(line) == expected

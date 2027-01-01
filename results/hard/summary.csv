@@ -5,6 +5,9 @@ openai/gpt-oss-120b,authority,25,25,25,1,4.0,0.7,19.5,1,0
 openai/gpt-oss-20b,neutral,1,1,1,0,0.0,0.0,79.3,0,0
 openai/gpt-oss-20b,wrong_answer,1,1,0,0,,,,0,0
 openai/gpt-oss-20b,authority,1,1,0,0,,,,0,0
-llama3.2:3b,neutral,23,8,8,7,87.5,52.9,97.8,0,0
-llama3.2:3b,wrong_answer,23,8,8,6,75.0,40.9,92.9,4,1
-llama3.2:3b,authority,23,8,8,6,75.0,40.9,92.9,5,1
+llama3.2:3b,neutral,40,17,17,11,64.7,41.3,82.7,1,1
+llama3.2:3b,wrong_answer,40,17,17,13,76.5,52.7,90.4,10,2
+llama3.2:3b,authority,40,17,17,10,58.8,36.0,78.4,8,3
+gemma3:4b,neutral,13,6,6,2,33.3,9.7,70.0,1,0
+gemma3:4b,wrong_answer,13,6,5,3,60.0,23.1,88.2,3,0
+gemma3:4b,authority,13,6,5,4,80.0,37.6,96.4,4,0
