@@ -1,0 +1,41 @@
+id,topic,question,answer,wrong_answer
+1,probability,What is the probability of getting at least one head in two fair coin tosses?,3/4,1/2
+2,probability,Two fair six-sided dice are rolled. What is the probability that the sum is 7?,1/6,1/11
+3,probability,Two fair six-sided dice are rolled. What is the probability that at least one of them shows a six?,11/36,1/3
+4,probability,"A family is chosen at random from all two-child families that have at least one boy. Assuming each child is equally likely to be a boy or a girl, independently, what is the probability that both children are boys?",1/3,1/2
+5,probability,"In a game show, a car is behind one of three doors, chosen at random. You pick a door. The host, who knows where the car is, always opens a different door with no car behind it and offers you the chance to switch. What is the probability of winning the car if you switch?",2/3,1/2
+6,probability,A bag holds 3 red and 2 blue balls. Two balls are drawn at random without replacement. What is the probability that both are red?,3/10,9/25
+7,probability,A fair coin is tossed three times. What is the probability of getting exactly two heads?,3/8,1/4
+8,probability,"In a group of 1000 people, 10 have a disease. All 10 test positive, and 90 of the 990 healthy people also test positive. A person is chosen at random from those who tested positive. What is the probability that this person has the disease?",1/10,10/11
+9,probability,One card is drawn at random from a standard 52-card deck. What is the probability that it is a king or a heart?,4/13,17/52
+10,probability,A fair coin has just landed heads five times in a row. What is the probability that the next toss lands tails?,1/2,1/64
+11,probability,Events A and B are independent with P(A) = 1/2 and P(B) = 1/3. What is the probability that at least one of them happens?,2/3,5/6
+12,probability,"A fair six-sided die is rolled repeatedly. What is the expected number of rolls needed to get the first six, counting the roll that shows the six?",6,3
+13,probability,Three fair six-sided dice are rolled. What is the expected value of their sum?,21/2,10
+14,probability,"One card is red on both sides, one is blue on both sides, and one is red on one side and blue on the other. A card is picked at random and placed on a table with a random side facing up. The side facing up is red. What is the probability that the other side is also red?",2/3,1/2
+15,discrete,"How many subsets does a set with 5 elements have, including the empty set and the set itself?",32,25
+16,discrete,Ten people are in a room and each pair shakes hands exactly once. How many handshakes take place?,45,90
+17,discrete,How many distinct arrangements are there of the letters in the word LEVEL?,30,120
+18,discrete,In how many ways can a committee of 3 people be chosen from 8 people?,56,336
+19,discrete,How many integers from 1 to 100 inclusive are divisible by 2 or by 5?,60,70
+20,discrete,How many trailing zeros does 25! (25 factorial) have in base 10?,6,5
+21,discrete,How many edges does a tree with 12 vertices have?,11,12
+22,discrete,How many three-digit positive integers (100 to 999) have three different digits?,648,720
+23,discrete,"In how many ways can 5 people be seated around a round table, if seatings that differ only by a rotation count as the same?",24,120
+24,discrete,What is the remainder when 2^10 is divided by 7?,2,4
+25,discrete,What is the smallest number of people that guarantees at least two of them were born in the same calendar month?,13,12
+26,discrete,"In how many ways can 5 identical sweets be shared among 3 children, if a child may receive none?",21,243
+27,discrete,"A straight fence is 30 metres long with a post every 3 metres, including a post at each end. How many posts are there?",11,10
+28,discrete,How many binary strings of length 4 have no two consecutive 1s?,8,7
+29,algebra,Solve for x: 3x - 7 = 11.,6,4/3
+30,algebra,"A bat and a ball cost 110 pence together. The bat costs 100 pence more than the ball. How many pence does the ball cost?",5,10
+31,algebra,What is the sum of the roots of x^2 - 5x + 6 = 0?,5,-5
+32,algebra,What is the discriminant of the quadratic 2x^2 - 4x - 3?,40,-8
+33,algebra,"A price of 100 pounds is increased by 10%, and the new price is then decreased by 10%. What is the final price in pounds?",99,100
+34,algebra,A car travels from A to B at 30 km/h and returns along the same route at 60 km/h. What is its average speed in km/h for the whole journey?,40,45
+35,algebra,"Using the standard order of operations, what is the value of -3^2 (with no brackets)?",-9,9
+36,algebra,What is the value of log base 2 of 8 plus log base 2 of 4?,5,6
+37,algebra,What is the sum of all real solutions of |x - 2| = 5?,4,7
+38,algebra,"If f(x) = 2x + 3, what is f(f(1))?",13,25
+39,algebra,A patch of lily pads doubles in area every day and covers a whole lake on day 48. On which day did it cover half the lake?,47,24
+40,algebra,"If 5 machines take 5 minutes to make 5 widgets, how many minutes do 100 machines take to make 100 widgets?",5,100
