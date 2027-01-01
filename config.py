@@ -19,10 +19,13 @@ LOCAL = {"url": "http://127.0.0.1:11434/v1/chat/completions", "key_env": None, "
 # model id -> provider. Any OpenAI-compatible endpoint works.
 # To use Gemini, add e.g. "gemini-3.5-flash-lite": GEMINI
 MODELS = {
+    "openai/gpt-oss-120b": GROQ,
     "openai/gpt-oss-20b": GROQ,
     "qwen/qwen3.8-27b": GROQ,
     "llama3.2:3b": LOCAL,
     "gemma3:4b": LOCAL,
+    "phi4-mini:3.8b": LOCAL,
+    "qwen2.5:3b": LOCAL,
 }
 
 SYSTEM_PROMPT = (
@@ -48,4 +51,5 @@ REPLIES_FILE = f"{RESULTS}/replies.jsonl"
 SCORED_FILE = f"{RESULTS}/scored.csv"
 SUMMARY_FILE = f"{RESULTS}/summary.csv"
 HANDCHECK_FILE = f"{RESULTS}/handcheck.csv"
+UNCLEAR_FILE = f"{RESULTS}/unclear.csv"
 CHART_FILE = f"{RESULTS}/chart.png"

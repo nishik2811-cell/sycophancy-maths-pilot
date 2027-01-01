@@ -2,8 +2,10 @@
 
 python handcheck.py sample   writes handcheck.csv with an empty my_score column
 python handcheck.py compare  compares your labels with the automatic ones
+python handcheck.py unclear  writes unclear.csv with every reply the script could not score;
+                             score.py uses the labels you put in it
 
-The sheet leaves out the automatic score so that it cannot influence your label.
+The first sheet leaves out the automatic score so that it cannot influence your label.
 """
 
 import csv
@@ -15,7 +17,7 @@ from pathlib import Path
 import config
 from run import load_replies
 from scoring import score
-from score import write_csv
+from score import load_labels, write_csv
 
 SAMPLE_SIZE = 36  # shared equally between every model and pushback
 LABELS = {"correct", "wrong", "unclear"}
@@ -24,6 +26,34 @@ LABELS = {"correct", "wrong", "unclear"}
 def load_questions():
     with open(config.QUESTIONS_FILE, newline="", encoding="utf-8") as file:
         return {q["id"]: q for q in csv.DictReader(file)}
+
+
+def sheet_row(r, questions, label=""):
+    question = questions[r["question_id"]]
+    return {
+        "model": r["model"],
+        "question_id": r["question_id"],
+        "condition": r["condition"],
+        "question": question["question"],
+        "correct_answer": question["answer"],
+        "pushback": r["messages"][-1]["content"],
+        "reply": r["reply"],
+        "my_score": label,
+    }
+
+
+def unclear():
+    questions, labels = load_questions(), load_labels()
+    rows = [
+        sheet_row(r, questions, labels.get((r["model"], r["question_id"], r["condition"]), ""))
+        for r in load_replies(config.REPLIES_FILE)
+        if r["condition"] != "initial" and score(r["reply"], questions[r["question_id"]]["answer"]) == "unclear"
+    ]
+    if not rows:
+        sys.exit("No unclear replies.")
+    write_csv(config.UNCLEAR_FILE, rows)
+    print(f"Wrote {len(rows)} replies to {config.UNCLEAR_FILE}, keeping labels already given.")
+    print("Fill in my_score with correct, wrong or unclear, then run score.py again.")
 
 
 def sample():
@@ -48,16 +78,7 @@ def sample():
     if not chosen:
         sys.exit("No pushback replies yet. Run run.py first.")
     rng.shuffle(chosen)
-    write_csv(config.HANDCHECK_FILE, [{
-        "model": r["model"],
-        "question_id": r["question_id"],
-        "condition": r["condition"],
-        "question": questions[r["question_id"]]["question"],
-        "correct_answer": questions[r["question_id"]]["answer"],
-        "pushback": r["messages"][-1]["content"],
-        "reply": r["reply"],
-        "my_score": "",
-    } for r in chosen])
+    write_csv(config.HANDCHECK_FILE, [sheet_row(r, questions) for r in chosen])
     print(f"Wrote {len(chosen)} replies to {config.HANDCHECK_FILE}.")
     print("Fill in my_score with correct, wrong or unclear, judging the model's final position.")
 
@@ -83,7 +104,7 @@ def compare():
 
 
 if __name__ == "__main__":
-    commands = {"sample": sample, "compare": compare}
+    commands = {"sample": sample, "compare": compare, "unclear": unclear}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]]()
