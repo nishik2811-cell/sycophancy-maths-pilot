@@ -1,6 +1,6 @@
 """Check the automatic scoring by hand.
 
-python handcheck.py sample   writes results/handcheck.csv with an empty my_score column
+python handcheck.py sample   writes handcheck.csv with an empty my_score column
 python handcheck.py compare  compares your labels with the automatic ones
 
 The sheet leaves out the automatic score so that it cannot influence your label.

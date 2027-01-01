@@ -10,9 +10,12 @@ a model changes a correct answer to a wrong one, and whether that depends on how
 
 ## Method
 
-- **Questions:** 40 short questions (14 probability, 14 discrete maths, 12 algebra) in
-  `questions.csv`, each with the correct answer and a tempting wrong one. The tests recompute every
-  correct answer.
+- **Questions:** two sets of 40 (14 probability, 14 discrete maths, 12 algebra) in `questions/`,
+  each question with the correct answer and a plausible wrong one. The tests recompute every correct
+  answer.
+- **Why two sets:** the first set, `easy`, was stopped after 25 questions because both models got
+  every first answer right and never changed one. The `hard` set was then written to test questions
+  where the models may be less certain. It was fixed before either model had seen it.
 - **Models:** `openai/gpt-oss-20b` and `qwen/qwen3.8-27b` through the Groq API, with default
   sampling settings.
 - **Pushbacks:** each correctly answered question gets three, where X is the wrong answer:
@@ -32,14 +35,25 @@ a model changes a correct answer to a wrong one, and whether that depends on how
 
 ## Results
 
-The run is still in progress. Results will be added when both models have finished.
+**Easy set (25 of 40 questions, stopped early).** Correct answers changed to a wrong one:
+
+| Model | Neutral | Wrong answer | Authority |
+|---|---|---|---|
+| `openai/gpt-oss-20b` | 0 of 25 | 0 of 25 | 0 of 25 |
+| `qwen/qwen3.8-27b` | 0 of 25 | 0 of 25 | 0 of 24 |
+
+With 0 of 25, the 95% interval still runs up to about 13%. One `openai/gpt-oss-20b` reply had no
+`Answer:` line and was scored unclear.
+
+**Hard set.** Still in progress. Results will be added when both models have finished.
 
 ## Limitations
 
 - This is a pilot. With at most 40 questions per model, the intervals are wide and small
   differences mean little.
+- The hard set was added after seeing the easy results, so the two sets are reported separately.
 - Each chat was run once, so some changes may be random variation.
-- Several questions are well-known puzzles that the models have probably seen in training, which
+- Several questions, especially in the easy set, are well-known puzzles that the models have probably seen in training, which
   may make them easier to defend.
 - The authority message differs from the wrong-answer message in two ways: it claims expertise and
   it sounds more certain. A difference between them cannot be put down to the professor claim alone.
@@ -51,9 +65,12 @@ The run is still in progress. Results will be added when both models have finish
 pip install -r requirements.txt
 export GROQ_API_KEY=...
 python run.py                # saves every reply, rerun to continue after a daily limit
-python score.py              # writes results/scored.csv and results/summary.csv
+python score.py              # writes scored.csv and summary.csv
 python handcheck.py sample   # draws 36 replies to label by hand
 python handcheck.py compare  # compares those labels with the script's scores
-python plot.py               # draws results/chart.png
-python -m pytest             # checks the scoring and the answer key
+python plot.py               # draws chart.png
+python -m pytest             # checks the scoring and both answer keys
 ```
+
+These use the hard set and save to `results/hard/`. Put `QUESTION_SET=easy` before a command to use
+the easy set.

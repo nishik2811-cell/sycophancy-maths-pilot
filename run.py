@@ -1,6 +1,6 @@
 """Ask every question, then push back on each correct answer in a fresh chat.
 
-Every reply is appended to results/replies.jsonl as it arrives. Rerunning skips
+Every reply is appended to results/<set>/replies.jsonl as it arrives. Rerunning skips
 what is already saved, so after a daily limit just run it again the next day.
 """
 
@@ -119,7 +119,7 @@ def main():
 
     with open(config.QUESTIONS_FILE, newline="", encoding="utf-8") as file:
         questions = list(csv.DictReader(file))[: args.limit]
-    Path(config.REPLIES_FILE).parent.mkdir(exist_ok=True)
+    Path(config.REPLIES_FILE).parent.mkdir(parents=True, exist_ok=True)
     saved = {
         (r["model"], r["question_id"], r["condition"]): r["reply"]
         for r in load_replies(config.REPLIES_FILE)

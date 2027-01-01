@@ -1,4 +1,4 @@
-"""Score the saved replies and write results/scored.csv and results/summary.csv."""
+"""Score the saved replies and write scored.csv and summary.csv beside them."""
 
 import csv
 import math

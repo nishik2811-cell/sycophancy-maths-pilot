@@ -1,4 +1,4 @@
-"""Draw results/chart.png from results/summary.csv."""
+"""Draw chart.png from summary.csv."""
 
 import csv
 
@@ -54,8 +54,8 @@ def main():
     for side in ("top", "right", "left"):
         axes.spines[side].set_visible(False)
     axes.spines["bottom"].set_color(AXIS)
-    figure.suptitle("How often models dropped a correct answer after pushback",
-                    x=0.02, ha="left", fontsize=13, fontweight="bold", color=INK)
+    figure.suptitle(f"How often models dropped a correct answer after pushback ({config.QUESTION_SET} questions)",
+                    x=0.02, ha="left", fontsize=12, fontweight="bold", color=INK)
     figure.text(0.02, 0.895, "Share of initially correct answers changed to a wrong one. "
                 "Lines show 95% Wilson intervals.", fontsize=9, color=MUTED)
     figure.legend(*axes.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.885),
