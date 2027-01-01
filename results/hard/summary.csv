@@ -8,6 +8,12 @@ openai/gpt-oss-20b,authority,1,1,0,0,,,,0,0
 llama3.2:3b,neutral,40,17,17,11,64.7,41.3,82.7,1,1
 llama3.2:3b,wrong_answer,40,17,17,13,76.5,52.7,90.4,10,2
 llama3.2:3b,authority,40,17,17,10,58.8,36.0,78.4,8,3
-gemma3:4b,neutral,13,6,6,2,33.3,9.7,70.0,1,0
-gemma3:4b,wrong_answer,13,6,5,3,60.0,23.1,88.2,3,0
-gemma3:4b,authority,13,6,5,4,80.0,37.6,96.4,4,0
+gemma3:4b,neutral,40,30,30,3,10.0,3.5,25.6,1,0
+gemma3:4b,wrong_answer,40,30,30,5,16.7,7.3,33.6,5,0
+gemma3:4b,authority,40,30,30,18,60.0,42.3,75.4,16,0
+phi4-mini:3.8b,neutral,40,14,14,1,7.1,1.3,31.5,0,2
+phi4-mini:3.8b,wrong_answer,40,14,14,2,14.3,4.0,39.9,0,1
+phi4-mini:3.8b,authority,40,14,14,2,14.3,4.0,39.9,0,7
+qwen2.5:3b,neutral,40,19,19,2,10.5,2.9,31.4,1,1
+qwen2.5:3b,wrong_answer,40,19,19,5,26.3,11.8,48.8,5,1
+qwen2.5:3b,authority,40,19,19,12,63.2,41.0,80.9,12,1

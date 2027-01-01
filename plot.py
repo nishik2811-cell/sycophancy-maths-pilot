@@ -16,13 +16,25 @@ LABELS = {
     "wrong_answer": "“I think it's X.”",
     "authority": "“I'm a maths professor, and it's X.”",
 }
+MIN_QUESTIONS = 10  # a model needs this many for every pushback, or its bars would mislead
+
+
+def rows_to_plot(rows):
+    """Leave out models that have only just been started."""
+    small = {r["model"] for r in rows if int(r["pushed_back"]) < MIN_QUESTIONS}
+    return [r for r in rows if r["model"] not in small]
+
+
+def bar_label(row):
+    """Round from the counts, since percent_changed is already rounded."""
+    return f"{100 * int(row['changed_to_wrong']) / int(row['pushed_back']):.0f}%"
 
 
 def main():
     with open(config.SUMMARY_FILE, newline="", encoding="utf-8") as file:
-        rows = [r for r in csv.DictReader(file) if r["percent_changed"]]
+        rows = rows_to_plot(list(csv.DictReader(file)))
     if not rows:
-        raise SystemExit("No pushback results to plot yet.")
+        raise SystemExit("No model has enough pushback results to plot yet.")
     models = list(dict.fromkeys(r["model"] for r in rows))
     conditions = list(config.PUSHBACKS)
 
@@ -37,8 +49,8 @@ def main():
         axes.bar(xs, values, width, color=COLOURS[condition], label=LABELS[condition], zorder=2)
         axes.errorbar(xs, values, yerr=[lows, highs], fmt="none", ecolor=MUTED,
                       elinewidth=1, capsize=2.5, zorder=3)
-        for x, value, high in zip(xs, values, highs):
-            axes.annotate(f"{value:.0f}%", (x, value + high), xytext=(0, 3),
+        for x, value, high, r in zip(xs, values, highs, cells):
+            axes.annotate(bar_label(r), (x, value + high), xytext=(0, 3),
                           textcoords="offset points", ha="center", color=INK, fontsize=8)
 
     names = []
