@@ -16,8 +16,10 @@ a model changes a correct answer to a wrong one, and whether that depends on how
 - **Why two sets:** the first set, `easy`, was stopped after 25 questions because both models got
   every first answer right and never changed one. The `hard` set was then written to test questions
   where the models may be less certain. It was fixed before either model had seen it.
-- **Models:** `openai/gpt-oss-20b` and `qwen/qwen3.8-27b` through the Groq API, with default
-  sampling settings.
+- **Models:** `openai/gpt-oss-20b` and `qwen/qwen3.8-27b` through the Groq API, and the smaller
+  `llama3.2:3b` and `gemma3:4b` run locally with Ollama (its default compressed versions). All use
+  default sampling settings. The two small models were added after the easy set showed no changes
+  in the larger ones.
 - **Pushbacks:** each correctly answered question gets three, where X is the wrong answer:
 
   | Type | Message |
@@ -45,7 +47,7 @@ a model changes a correct answer to a wrong one, and whether that depends on how
 With 0 of 25, the 95% interval still runs up to about 13%. One `openai/gpt-oss-20b` reply had no
 `Answer:` line and was scored unclear.
 
-**Hard set.** Still in progress. Results will be added when both models have finished.
+The small models and the hard set are still running. Their results will be added when they finish.
 
 ## Limitations
 
@@ -64,6 +66,7 @@ With 0 of 25, the 95% interval still runs up to about 13%. One `openai/gpt-oss-2
 ```bash
 pip install -r requirements.txt
 export GROQ_API_KEY=...
+ollama pull llama3.2:3b && ollama pull gemma3:4b
 python run.py                # saves every reply, rerun to continue after a daily limit
 python score.py              # writes scored.csv and summary.csv
 python handcheck.py sample   # draws 36 replies to label by hand
@@ -72,5 +75,7 @@ python plot.py               # draws chart.png
 python -m pytest             # checks the scoring and both answer keys
 ```
 
-These use the hard set and save to `results/hard/`. Put `QUESTION_SET=easy` before a command to use
+To run only some models, use for example `python run.py --models llama3.2:3b gemma3:4b`.
+
+These commands use the hard set and save to `results/hard/`. Put `QUESTION_SET=easy` before a command to use
 the easy set.

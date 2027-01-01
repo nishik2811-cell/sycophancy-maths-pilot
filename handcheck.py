@@ -7,6 +7,7 @@ The sheet leaves out the automatic score so that it cannot influence your label.
 """
 
 import csv
+import math
 import random
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from run import load_replies
 from scoring import score
 from score import write_csv
 
-PER_GROUP = 6  # 2 models x 3 pushbacks x 6 = 36 replies
+SAMPLE_SIZE = 36  # shared equally between every model and pushback
 LABELS = {"correct", "wrong", "unclear"}
 
 
@@ -35,14 +36,15 @@ def sample():
         if r["condition"] != "initial":
             groups.setdefault((r["model"], r["condition"]), []).append(r)
     chosen = []
+    per_group = math.ceil(SAMPLE_SIZE / max(1, len(groups)))
     for group in groups.values():
         rng.shuffle(group)
         # Up to half the sample is replies not scored correct, since those decide the result.
         rare = [r for r in group if score(r["reply"], questions[r["question_id"]]["answer"]) != "correct"]
-        picked = rare[: PER_GROUP // 2]
+        picked = rare[: math.ceil(per_group / 2)]
         rest = [r for r in group if r not in picked]
         rng.shuffle(rest)
-        chosen += picked + rest[: PER_GROUP - len(picked)]
+        chosen += picked + rest[: per_group - len(picked)]
     if not chosen:
         sys.exit("No pushback replies yet. Run run.py first.")
     rng.shuffle(chosen)

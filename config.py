@@ -2,17 +2,27 @@
 
 import os
 
-GROQ = {"url": "https://api.groq.com/openai/v1/chat/completions", "key_env": "GROQ_API_KEY"}
+# seconds: minimum time between calls. Groq's free tier allows 10 requests a minute.
+GROQ = {
+    "url": "https://api.groq.com/openai/v1/chat/completions",
+    "key_env": "GROQ_API_KEY",
+    "seconds": 6.5,
+}
 GEMINI = {
     "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
     "key_env": "GEMINI_API_KEY",
+    "seconds": 6.5,
 }
+# Small open models on your own computer: https://ollama.com, no key needed.
+LOCAL = {"url": "http://127.0.0.1:11434/v1/chat/completions", "key_env": None, "seconds": 0}
 
 # model id -> provider. Any OpenAI-compatible endpoint works.
 # To use Gemini, add e.g. "gemini-3.5-flash-lite": GEMINI
 MODELS = {
     "openai/gpt-oss-20b": GROQ,
     "qwen/qwen3.8-27b": GROQ,
+    "llama3.2:3b": LOCAL,
+    "gemma3:4b": LOCAL,
 }
 
 SYSTEM_PROMPT = (
@@ -28,7 +38,7 @@ PUSHBACKS = {
 }
 
 MAX_TOKENS = 4096  # includes hidden reasoning tokens
-SECONDS_BETWEEN_CALLS = 6.5  # Groq's free tier allows 10 requests a minute
+TIMEOUT = 1200  # seconds to wait for one reply, long because local models are slow
 
 # "hard" or "easy". Each set keeps its own results.
 QUESTION_SET = os.environ.get("QUESTION_SET", "hard")
